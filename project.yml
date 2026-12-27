@@ -1,0 +1,21 @@
+name: TimerAdem
+options:
+  bundleIdPrefix: de.bektas
+targets:
+  TimerAdem:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources: [App]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Timer Adem
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        NSCameraUsageDescription: Für die Werte aus Fotos.
+        NSLocationWhenInUseUsageDescription: Für Gebetszeiten und Tankstellen in der Nähe.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.bektas.timeradem
+        TARGETED_DEVICE_FAMILY: "1,2"
