@@ -2261,7 +2261,7 @@ const fxUpdate=async manual=>{if(fxBusy)return;fxBusy=true;const msg=$('fxMsg');
     msg.textContent='Kurse aktualisiert.';setTimeout(()=>{msg.hidden=true},2500)}
   catch(err){msg.style.color='#e4472f';msg.textContent=err&&err.code==='none'?'Online-Kurse gehen nur, wenn die App in Claude geöffnet ist – es wird mit dem letzten Kurs gerechnet.':err&&err.code==='nosearch'?'Websuche ist hier nicht verfügbar – es wird mit dem letzten Kurs gerechnet.':err&&err.code==='rate_limited'?'Gerade zu viele Anfragen – bitte gleich nochmal.':'Kurse konnten nicht geladen werden – es wird mit dem letzten Kurs gerechnet.'}
   fxBusy=false;fxInfo();fxCalc(fxLast)};
-const fxShow=()=>{fxInfo();if(!FX.at||Date.now()-FX.at>3*3600*1000)fxUpdate(false)};
+const fxShow=()=>{fxInfo();if(!FX.at||Date.now()-FX.at>15*60*1000)fxUpdate(false)};
 ['EUR','TRY','USD','XAU'].forEach(k=>{const el=$('fx'+k);el.addEventListener('input',()=>fxCalc(k));el.addEventListener('focus',()=>{el.value='';fxLast=k;try{el.setSelectionRange(0,0)}catch(e){}})});
 $('fxQ').innerHTML=[1,10,50,100,500,1000].map(n=>`<button data-v="${n}">${n.toLocaleString('de-DE')}</button>`).join('');
 $('fxQ').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;$('fx'+fxLast).value=b.dataset.v;fxCalc(fxLast)});
@@ -2523,6 +2523,12 @@ setInterval(()=>{
     const to=setTimeout(()=>{ready=true},10000);await pull();clearTimeout(to);
     }catch(e){}})();
 })();
+</script>
+<script>
+/* Beim Wieder-Öffnen der App immer neu laden (neuester Stand, frische Werte) */
+(()=>{let hid=0;const go=()=>{try{location.reload()}catch(e){}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')hid=Date.now();else if(hid&&Date.now()-hid>60000){hid=0;setTimeout(go,300)}});
+window.addEventListener('pageshow',e=>{if(e.persisted)go()});})();
 </script>
 </body>
 </html>
