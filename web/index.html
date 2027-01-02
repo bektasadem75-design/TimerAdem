@@ -491,6 +491,7 @@ main.pc>#benzinV{max-width:1250px;margin:0 auto;zoom:1.2}
 main.pc>#home{zoom:1.15}
 body.pcHome main.pc #grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))!important;grid-auto-rows:auto!important}
 html.dk .tile.off .tt,html.dk .tile.off .st,html.dk .tile.off .nx{opacity:1!important;color:#fff!important}html.dk .tile.off{filter:none!important}html.dk .adj.flat .dial.off #time{color:#fff!important;opacity:1!important}html.dk{--ink:#fff;--mut:#d6d6d6}html.dk body{color:#fff}html.dk .lbl,html.dk small,html.dk .fxInfo,html.dk .milMsg:not([style*="e4472f"]),html.dk .st,html.dk .nx,html.dk .tsched,html.dk .tabs button{color:#e6e6e6}html.dk .tabs button.on{color:var(--red,#e0281b)}.fxMul{display:grid;grid-template-columns:auto 64px 1fr;gap:8px;align-items:center;margin:10px 0 4px}.fxMul input{min-height:44px;font-size:20px;font-weight:800;text-align:center;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.fxMulC{display:flex;gap:6px;flex-wrap:wrap}.fxMulC button{min-height:40px;min-width:40px;padding:0 6px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800;cursor:pointer}.fxMulC button.on{background:#0f9d8a;border-color:#0f9d8a;color:#fff}.fxMR{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:4px 0 8px;padding:10px;border-radius:14px;background:color-mix(in srgb,#0f9d8a 14%,transparent);border:1px solid #0f9d8a}.fxMR div{text-align:center}.fxMR span{display:block;font-size:12px;font-weight:700;color:var(--mut)}.fxMR b{font-size:19px;font-variant-numeric:tabular-nums}.fxMR .h{grid-column:1/-1;text-align:left;font-size:13px;font-weight:800;color:#0f9d8a}#grid .tile.runG .tt{color:#14a044}#grid .tile.runG .tsched li.cur,body.tRun #sched li.cur{background:#14a044!important;color:#fff!important;border-color:#14a044!important}#grid .tile.runG .tsched li.cur *,body.tRun #sched li.cur *{color:#fff!important}
+.b12 input{width:100%;box-sizing:border-box;min-height:54px;font-size:24px;font-weight:800;text-align:center;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.b12Op{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.b12Op button,.b12N button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;font-weight:800;cursor:pointer}.b12N{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.b12N button{font-size:18px}.b12Op button.on,.b12N button.on{background:#0f9d8a;border-color:#0f9d8a;color:#fff}.b12R{text-align:center;font-size:clamp(34px,11vw,52px);font-weight:800;margin:12px 0 6px;font-variant-numeric:tabular-nums;word-break:break-all}.b12R small{display:block;font-size:15px;color:var(--mut);font-weight:700}.b12T{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;font-size:14px}.b12T li{display:flex;justify-content:space-between;padding:4px 2px;border-bottom:1px solid var(--line);cursor:pointer}.b12T li.on{color:#0f9d8a;font-weight:800}.b12T b{font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -732,6 +733,14 @@ html.dk .tile.off .tt,html.dk .tile.off .st,html.dk .tile.off .nx{opacity:1!impo
   <h1>Minutenrechner</h1>
   <p class="dateLine"><span class="dt" data-date="long">–</span> · <b class="dt" data-date="time">–</b></p>
 
+  <section class="card cc b12">
+    <h2>Betrag rechnen (1–12)</h2>
+    <input id="b12A" inputmode="decimal" autocomplete="off" placeholder="Betrag eingeben, z. B. 250">
+    <div class="b12Op" id="b12Op"><button data-o="+">+</button><button data-o="-">−</button><button data-o="*" class="on">×</button><button data-o="/">÷</button></div>
+    <div class="b12N" id="b12N"></div>
+    <div class="b12R" id="b12R">–</div>
+    <ol class="b12T" id="b12T"></ol>
+  </section>
   <section class="card cc">
     <h2>Rechnung</h2>
     <div class="rq"><input id="rqA" inputmode="decimal" autocomplete="off" placeholder="Wert 1"><div class="rqOp" id="rqOp"><button data-o="+" class="on">+</button><button data-o="-">−</button><button data-o="*">×</button><button data-o="/">÷</button></div><input id="rqB" inputmode="decimal" autocomplete="off" placeholder="Wert 2"></div>
@@ -2529,6 +2538,25 @@ setInterval(()=>{
 (()=>{let hid=0;const go=()=>{try{location.reload()}catch(e){}};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')hid=Date.now();else if(hid&&Date.now()-hid>60000){hid=0;setTimeout(go,300)}});
 window.addEventListener('pageshow',e=>{if(e.persisted)go()});})();
+</script>
+<script>
+(()=>{const $=id=>document.getElementById(id);let st={a:'',o:'*',n:1};try{Object.assign(st,JSON.parse(localStorage.getItem('timer6b12')||'{}'))}catch(e){}
+const sv=()=>{try{localStorage.setItem('timer6b12',JSON.stringify(st))}catch(e){}};
+const S={'+':'+','-':'−','*':'×','/':'÷'};
+const f=v=>isFinite(v)?v.toLocaleString('de-DE',{minimumFractionDigits:Number.isInteger(Math.round(v*100)/100)?0:2,maximumFractionDigits:2}):'–';
+const calc=(a,n)=>st.o==='+'?a+n:st.o==='-'?a-n:st.o==='*'?a*n:a/n;
+const N=$('b12N');for(let k=1;k<=12;k++){const b=document.createElement('button');b.textContent=k;b.dataset.n=k;N.appendChild(b)}
+const draw=()=>{$('b12Op').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.o===st.o));N.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.n===st.n));
+ const a=parseFloat(String(st.a).replace(/\./g,'').replace(',','.'));
+ if(!isFinite(a)){$('b12R').innerHTML='–<small>Betrag eingeben</small>';$('b12T').innerHTML='';return}
+ $('b12R').innerHTML=`${f(calc(a,st.n))}<small>${f(a)} ${S[st.o]} ${st.n}</small>`;
+ let h='';for(let k=1;k<=12;k++)h+=`<li data-n="${k}" class="${k===st.n?'on':''}"><span>${S[st.o]} ${k}</span><b>${f(calc(a,k))}</b></li>`;$('b12T').innerHTML=h};
+$('b12A').value=st.a;
+$('b12A').addEventListener('input',e=>{st.a=e.target.value;sv();draw()});
+$('b12Op').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.o=b.dataset.o;sv();draw()});
+N.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.n=+b.dataset.n;sv();draw()});
+$('b12T').addEventListener('click',e=>{const l=e.target.closest('li');if(!l)return;st.n=+l.dataset.n;sv();draw()});
+draw()})();
 </script>
 </body>
 </html>
