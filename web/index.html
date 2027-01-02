@@ -2575,6 +2575,7 @@ const anchor=document.createComment('cEnd');cards[cards.length-1].after(anchor);
 const apply=order=>{const m=new Map(cards.map(c=>[key(c),c]));const seq=[];order.forEach(k=>{if(m.has(k)){seq.push(m.get(k));m.delete(k)}});m.forEach(c=>seq.push(c));seq.forEach(c=>par.insertBefore(c,anchor))};
 try{const o=JSON.parse(localStorage.getItem('timer6calcOrd')||'[]');if(o.length)apply(o)}catch(e){}
 const cur=()=>[...par.querySelectorAll(':scope > section.card')];
+try{if(!localStorage.getItem('timer6b12end')){const b=V.querySelector('section.card.b12');if(b){par.insertBefore(b,anchor)}localStorage.setItem('timer6calcOrd',JSON.stringify(cur().map(key)));localStorage.setItem('timer6b12end','1')}}catch(e){}
 const upd=()=>{const L=cur();L.forEach((c,i)=>{const b=c.querySelectorAll('.cMv button');b[0].disabled=i===0;b[1].disabled=i===0;b[2].disabled=i===L.length-1;b[3].disabled=i===L.length-1})};
 cards.forEach(c=>{const h=c.querySelector('h2');const bar=document.createElement('div');bar.className='cMv';bar.innerHTML='<button data-m="top" title="Ganz nach oben">⤒</button><button data-m="up">▲</button><button data-m="down">▼</button><button data-m="end" title="Ganz nach unten">⤓</button>';h.after(bar);
  bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();const L=cur(),i=L.indexOf(c),m=b.dataset.m;
